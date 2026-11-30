@@ -204,7 +204,7 @@
 
     <div id="screen-menu" class="container">
         <h2>Simulador - Final - Interamericana</h2>
-        <p style="margin-bottom: 20px; font-size: 1.1rem;">Laminário Revisado (95 questões). Escolhe o modo de estudo:</p>
+        <p style="margin-bottom: 20px; font-size: 1.1rem;">Laminário Sincronizado (46 lâminas / 102 questões). Escolhe o modo de estudo:</p>
         <div class="menu-container">
             <button class="menu-btn" onclick="iniciarSimulador('escrito')">✍️ Responder Escrito (Active Recall)</button>
             <button class="menu-btn menu-btn-alt" onclick="iniciarSimulador('multipla')">🎯 Múltipla Escolha (Reconhecimento)</button>
@@ -241,199 +241,199 @@
 
     <script>
         const baseQuestoes = [
-            // Pág 2 (lamina 2) - Coração e Artéria Coronária
-            { src: 'seta2/lamina (2).jpg', arrow: 'seta de cima (camada interna)', answer: 'Endocardio' },
-            { src: 'seta2/lamina (2).jpg', arrow: 'seta da direita (vaso)', answer: 'Arteria Coronaria' },
-            { src: 'seta2/lamina (2).jpg', arrow: 'seta do meio (camada muscular)', answer: 'Miocardio' },
-            { src: 'seta2/lamina (2).jpg', arrow: 'seta inferior (camada externa)', answer: 'Epicardio' },
+            // lamina (1) - Coração e Artéria Coronária
+            { src: 'seta2/lamina (1).jpg', arrow: 'seta de cima (camada interna)', answer: 'Endocardio' },
+            { src: 'seta2/lamina (1).jpg', arrow: 'seta da direita (vaso)', answer: 'Arteria Coronaria' },
+            { src: 'seta2/lamina (1).jpg', arrow: 'seta do meio (camada muscular)', answer: 'Miocardio' },
+            { src: 'seta2/lamina (1).jpg', arrow: 'seta inferior (camada externa)', answer: 'Epicardio' },
 
-            // Pág 3 (lamina 3) - Fibras de Purkinje
-            { src: 'seta2/lamina (3).jpg', arrow: 'seta única', answer: 'Fibras de Purkinje', accepted: ['Fibras de Purkinje', 'Fibras de Purkinge'] },
+            // lamina (2) - Fibras de Purkinje
+            { src: 'seta2/lamina (2).jpg', arrow: 'seta única', answer: 'Fibras de Purkinje', accepted: ['Fibras de Purkinje', 'Fibras de Purkinge'] },
 
-            // Pág 4 (lamina 4) - Valva Cardíaca
-            { src: 'seta2/lamina (4).jpg', arrow: 'seta de cima', answer: 'Auricular' },
-            { src: 'seta2/lamina (4).jpg', arrow: 'seta do meio', answer: 'Esponjosa' },
-            { src: 'seta2/lamina (4).jpg', arrow: 'seta inferior', answer: 'Fibrosa' },
+            // lamina (3) - Valva Cardíaca
+            { src: 'seta2/lamina (3).jpg', arrow: 'seta de cima', answer: 'Auricular' },
+            { src: 'seta2/lamina (3).jpg', arrow: 'seta do meio', answer: 'Esponjosa' },
+            { src: 'seta2/lamina (3).jpg', arrow: 'seta inferior', answer: 'Fibrosa' },
 
-            // Pág 5 (lamina 5) - Infarto / Fibrose Miocárdica
-            { src: 'seta2/lamina (5).jpg', arrow: 'seta preta de cima', answer: 'Miocardio' },
-            { src: 'seta2/lamina (5).jpg', arrow: 'seta preta de baixo', answer: 'Fibrose', accepted: ['Fibrose', 'Fibrosis'] },
+            // lamina (4) - Infarto / Fibrose Miocárdica
+            { src: 'seta2/lamina (4).jpg', arrow: 'seta preta de cima', answer: 'Miocardio' },
+            { src: 'seta2/lamina (4).jpg', arrow: 'seta preta de baixo', answer: 'Fibrose', accepted: ['Fibrose', 'Fibrosis'] },
 
-            // Pág 6 (lamina 6) - Artéria Elástica
-            { src: 'seta2/lamina (6).jpg', arrow: 'seta no topo (estrutura)', answer: 'Arteria Elastica' },
-            { src: 'seta2/lamina (6).jpg', arrow: 'seta do meio', answer: 'Tunica Media' },
-            { src: 'seta2/lamina (6).jpg', arrow: 'seta inferior', answer: 'Tunica Adventicia' },
+            // lamina (5) - Artéria Elástica
+            { src: 'seta2/lamina (5).jpg', arrow: 'seta no topo (estrutura)', answer: 'Arteria Elastica' },
+            { src: 'seta2/lamina (5).jpg', arrow: 'seta do meio', answer: 'Tunica Media' },
+            { src: 'seta2/lamina (5).jpg', arrow: 'seta inferior', answer: 'Tunica Adventicia' },
 
-            // Pág 7 (lamina 7) - Artéria Muscular
-            { src: 'seta2/lamina (7).jpg', arrow: 'seta no topo (estrutura)', answer: 'Arteria Muscular' },
-            { src: 'seta2/lamina (7).jpg', arrow: 'seta da esquerda', answer: 'Tunica Media' },
-            { src: 'seta2/lamina (7).jpg', arrow: 'seta superior direita', answer: 'Tunica Intima' },
-            { src: 'seta2/lamina (7).jpg', arrow: 'seta inferior direita', answer: 'Membrana Elastica Interna' },
+            // lamina (6) - Artéria Muscular
+            { src: 'seta2/lamina (6).jpg', arrow: 'seta no topo (estrutura)', answer: 'Arteria Muscular' },
+            { src: 'seta2/lamina (6).jpg', arrow: 'seta da esquerda', answer: 'Tunica Media' },
+            { src: 'seta2/lamina (6).jpg', arrow: 'seta superior direita', answer: 'Tunica Intima' },
+            { src: 'seta2/lamina (6).jpg', arrow: 'seta inferior direita', answer: 'Membrana Elastica Interna' },
 
-            // Pág 8 (lamina 8) - Mangas Miocárdicas
-            { src: 'seta2/lamina (8).jpg', arrow: 'seta única', answer: 'Mangas Miocardicas' },
+            // lamina (7) - Mangas Miocárdicas
+            { src: 'seta2/lamina (7).jpg', arrow: 'seta única', answer: 'Mangas Miocardicas' },
 
-            // Pág 9 (lamina 9) - Amígdala
-            { src: 'seta2/lamina (9).jpg', arrow: 'seta no topo (estrutura)', answer: 'Amigdala' },
-            { src: 'seta2/lamina (9).jpg', arrow: 'seta de cima (epitélio)', answer: 'Epitelio Plano Estratificado No Queratinizado', accepted: ['Epitelio Plano Estratificado No Queratinizado', 'Epitelio Plano Estratificado Nao Queratinizado', 'E.P.E.N.Q'] },
-            { src: 'seta2/lamina (9).jpg', arrow: 'seta do meio (folículo claro)', answer: 'Nodulo Linfatico Secundario' },
-            { src: 'seta2/lamina (9).jpg', arrow: 'seta inferior (folículo escuro)', answer: 'Nodulo Linfatico Primario' },
+            // lamina (8) - Amígdala
+            { src: 'seta2/lamina (8).jpg', arrow: 'seta no topo (estrutura)', answer: 'Amigdala' },
+            { src: 'seta2/lamina (8).jpg', arrow: 'seta de cima (epitélio)', answer: 'Epitelio Plano Estratificado No Queratinizado', accepted: ['Epitelio Plano Estratificado No Queratinizado', 'Epitelio Plano Estratificado Nao Queratinizado', 'E.P.E.N.Q'] },
+            { src: 'seta2/lamina (8).jpg', arrow: 'seta do meio (folículo claro)', answer: 'Nodulo Linfatico Secundario' },
+            { src: 'seta2/lamina (8).jpg', arrow: 'seta inferior (folículo escuro)', answer: 'Nodulo Linfatico Primario' },
 
-            // Pág 10 (lamina 10) - Linfonodo
-            { src: 'seta2/lamina (10).jpg', arrow: 'seta no topo (estrutura)', answer: 'Linfonodo', accepted: ['Linfonodo', 'Ganglio Linfatico'] },
-            { src: 'seta2/lamina (10).jpg', arrow: 'seta de cima (periferia)', answer: 'Cortex', accepted: ['Cortex', 'Corteza'] },
-            { src: 'seta2/lamina (10).jpg', arrow: 'seta de baixo (centro)', answer: 'Medula' },
+            // lamina (9) - Linfonodo
+            { src: 'seta2/lamina (9).jpg', arrow: 'seta no topo (estrutura)', answer: 'Linfonodo', accepted: ['Linfonodo', 'Ganglio Linfatico'] },
+            { src: 'seta2/lamina (9).jpg', arrow: 'seta de cima (periferia)', answer: 'Cortex', accepted: ['Cortex', 'Corteza'] },
+            { src: 'seta2/lamina (9).jpg', arrow: 'seta de baixo (centro)', answer: 'Medula' },
 
-            // Pág 11 (lamina 11) - Baço
-            { src: 'seta2/lamina (11).jpg', arrow: 'seta de cima (nódulo roxo)', answer: 'Pulpa Blanca', accepted: ['Pulpa Blanca', 'Polpa Branca'] },
-            { src: 'seta2/lamina (11).jpg', arrow: 'seta do meio / esquerda', answer: 'Pulpa Roja', accepted: ['Pulpa Roja', 'Polpa Vermelha'] },
-            { src: 'seta2/lamina (11).jpg', arrow: 'seta inferior (faixa rosa)', answer: 'Trabecula' },
+            // lamina (10) - Baço
+            { src: 'seta2/lamina (10).jpg', arrow: 'seta de cima (nódulo roxo)', answer: 'Pulpa Blanca', accepted: ['Pulpa Blanca', 'Polpa Branca'] },
+            { src: 'seta2/lamina (10).jpg', arrow: 'seta do meio / esquerda', answer: 'Pulpa Roja', accepted: ['Pulpa Roja', 'Polpa Vermelha'] },
+            { src: 'seta2/lamina (10).jpg', arrow: 'seta inferior (faixa rosa)', answer: 'Trabecula' },
 
-            // Pág 12 (lamina 12) - Vaso Linfático
-            { src: 'seta2/lamina (12).jpg', arrow: 'seta no topo (estrutura)', answer: 'Vaso Linfatico' },
+            // lamina (11) - Vaso Linfático
+            { src: 'seta2/lamina (11).jpg', arrow: 'seta no topo (estrutura)', answer: 'Vaso Linfatico' },
 
-            // Pág 13 (lamina 13) - Epitélio Respiratório
-            { src: 'seta2/lamina (13).jpg', arrow: 'seta de cima (esquerda)', answer: 'Celula Cilindrica Ciliada' },
-            { src: 'seta2/lamina (13).jpg', arrow: 'seta de baixo (direita)', answer: 'Celula Caliciforme' },
+            // lamina (12) - Epitélio Respiratório
+            { src: 'seta2/lamina (12).jpg', arrow: 'seta de cima (esquerda)', answer: 'Celula Cilindrica Ciliada' },
+            { src: 'seta2/lamina (12).jpg', arrow: 'seta de baixo (direita)', answer: 'Celula Caliciforme' },
 
-            // Pág 14 (lamina 14) - Mucosa Olfatória
-            { src: 'seta2/lamina (14).jpg', arrow: 'seta de cima', answer: 'Mucosa Olfatoria', accepted: ['Mucosa Olfatoria', 'Mucosa Olfatoria com Celulas Cilindricas e Neuronas Bipolares', 'Epitelio Olfatorio'] },
-            { src: 'seta2/lamina (14).jpg', arrow: 'seta de baixo', answer: 'Glandula de Bowman' },
+            // lamina (13) - Mucosa Olfatória
+            { src: 'seta2/lamina (13).jpg', arrow: 'seta de cima', answer: 'Mucosa Olfatoria', accepted: ['Mucosa Olfatoria', 'Mucosa Olfatoria com Celulas Cilindricas e Neuronas Bipolares', 'Epitelio Olfatorio'] },
+            { src: 'seta2/lamina (13).jpg', arrow: 'seta de baixo', answer: 'Glandula de Bowman' },
 
-            // Pág 15 (lamina 15) - Epiglote
-            { src: 'seta2/lamina (15).jpg', arrow: 'seta no topo (estrutura)', answer: 'Epiglotis', accepted: ['Epiglotis', 'Epiglote'] },
-            { src: 'seta2/lamina (15).jpg', arrow: 'seta do meio', answer: 'Glandula Submucosa' },
-            { src: 'seta2/lamina (15).jpg', arrow: 'seta inferior', answer: 'Cartilagem Elastica', accepted: ['Cartilagem Elastica', 'Cartilago Elastico'] },
+            // lamina (14) - Epiglote
+            { src: 'seta2/lamina (14).jpg', arrow: 'seta no topo (estrutura)', answer: 'Epiglotis', accepted: ['Epiglotis', 'Epiglote'] },
+            { src: 'seta2/lamina (14).jpg', arrow: 'seta do meio', answer: 'Glandula Submucosa' },
+            { src: 'seta2/lamina (14).jpg', arrow: 'seta inferior', answer: 'Cartilagem Elastica', accepted: ['Cartilagem Elastica', 'Cartilago Elastico'] },
 
-            // Pág 16 (lamina 16) - Traqueia corte transversal
-            { src: 'seta2/lamina (16).jpg', arrow: 'seta no topo (estrutura)', answer: 'Traqueia', accepted: ['Traqueia', 'Traquea'] },
-            { src: 'seta2/lamina (16).jpg', arrow: 'seta do meio (chaves)', answer: 'Tunica Adventicia' },
-            { src: 'seta2/lamina (16).jpg', arrow: 'seta inferior (anel azul)', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
+            // lamina (15) - Traqueia corte transversal
+            { src: 'seta2/lamina (15).jpg', arrow: 'seta no topo (estrutura)', answer: 'Traqueia', accepted: ['Traqueia', 'Traquea'] },
+            { src: 'seta2/lamina (15).jpg', arrow: 'seta do meio (chaves)', answer: 'Tunica Adventicia' },
+            { src: 'seta2/lamina (15).jpg', arrow: 'seta inferior (anel azul)', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
 
-            // Pág 17 (lamina 17) - Parede da Traqueia
-            { src: 'seta2/lamina (17).jpg', arrow: 'seta de cima', answer: 'Tunica Submucosa' },
-            { src: 'seta2/lamina (17).jpg', arrow: 'seta do meio', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
-            { src: 'seta2/lamina (17).jpg', arrow: 'seta inferior', answer: 'Tunica Adventicia' },
+            // lamina (16) - Parede da Traqueia
+            { src: 'seta2/lamina (16).jpg', arrow: 'seta de cima', answer: 'Tunica Submucosa' },
+            { src: 'seta2/lamina (16).jpg', arrow: 'seta do meio', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
+            { src: 'seta2/lamina (16).jpg', arrow: 'seta inferior', answer: 'Tunica Adventicia' },
 
-            // Pág 18 (lamina 18) - Brônquio Intrapulmonar
-            { src: 'seta2/lamina (18).jpg', arrow: 'seta no topo (estrutura)', answer: 'Bronquio Respiratorio', accepted: ['Bronquio Respiratorio', 'Bronquio'] },
-            { src: 'seta2/lamina (18).jpg', arrow: 'seta superior esquerda (alvéolos)', answer: 'Parenquima Pulmonar' },
-            { src: 'seta2/lamina (18).jpg', arrow: 'seta do meio (placa azul)', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
-            { src: 'seta2/lamina (18).jpg', arrow: 'seta inferior (luz)', answer: 'Mucosa Respiratoria' },
+            // lamina (17) - Brônquio Intrapulmonar
+            { src: 'seta2/lamina (17).jpg', arrow: 'seta no topo (estrutura)', answer: 'Bronquio Respiratorio', accepted: ['Bronquio Respiratorio', 'Bronquio'] },
+            { src: 'seta2/lamina (17).jpg', arrow: 'seta superior esquerda (alvéolos)', answer: 'Parenquima Pulmonar' },
+            { src: 'seta2/lamina (17).jpg', arrow: 'seta do meio (placa azul)', answer: 'Cartilagem Hialina', accepted: ['Cartilagem Hialina', 'Cartilago Hialino'] },
+            { src: 'seta2/lamina (17).jpg', arrow: 'seta inferior (luz)', answer: 'Mucosa Respiratoria' },
 
-            // Pág 19 (lamina 19) - Adeno-hipófise
-            { src: 'seta2/lamina (19).jpg', arrow: 'seta de cima', answer: 'Celulas Cromofilas Acidofilas' },
-            { src: 'seta2/lamina (19).jpg', arrow: 'seta de baixo', answer: 'Celulas Cromofilas Basofilas' },
+            // lamina (18) - Adeno-hipófise
+            { src: 'seta2/lamina (18).jpg', arrow: 'seta de cima', answer: 'Celulas Cromofilas Acidofilas' },
+            { src: 'seta2/lamina (18).jpg', arrow: 'seta de baixo', answer: 'Celulas Cromofilas Basofilas' },
 
-            // Pág 20 (lamina 20) - Hipófise
-            { src: 'seta2/lamina (20).jpg', arrow: 'seta de cima (parte clara)', answer: 'Neurohipofisis', accepted: ['Neurohipofisis', 'Neuro Hipofise', 'Neurohipofise'] },
-            { src: 'seta2/lamina (20).jpg', arrow: 'seta de baixo (parte escura)', answer: 'Adenohipofisis', accepted: ['Adenohipofisis', 'Adeno Hipofise', 'Adenohipofise'] },
+            // lamina (19) - Hipófise
+            { src: 'seta2/lamina (19).jpg', arrow: 'seta de cima (parte clara)', answer: 'Neurohipofisis', accepted: ['Neurohipofisis', 'Neuro Hipofise', 'Neurohipofise'] },
+            { src: 'seta2/lamina (19).jpg', arrow: 'seta de baixo (parte escura)', answer: 'Adenohipofisis', accepted: ['Adenohipofisis', 'Adeno Hipofise', 'Adenohipofise'] },
 
-            // Pág 21 (lamina 21) - Tireoide
-            { src: 'seta2/lamina (21).jpg', arrow: 'seta de cima (parede do folículo)', answer: 'Celulas Foliculares' },
-            { src: 'seta2/lamina (21).jpg', arrow: 'seta de baixo (interior rosa)', answer: 'Coloide' },
+            // lamina (20) - Tireoide
+            { src: 'seta2/lamina (20).jpg', arrow: 'seta de cima (parede do folículo)', answer: 'Celulas Foliculares' },
+            { src: 'seta2/lamina (20).jpg', arrow: 'seta de baixo (interior rosa)', answer: 'Coloide' },
 
-            // Pág 22 (lamina 22) - Paratireoide
-            { src: 'seta2/lamina (22).jpg', arrow: 'seta de cima (massa celular)', answer: 'Paratireoide', accepted: ['Paratireoide', 'Paratiroides'] },
-            { src: 'seta2/lamina (22).jpg', arrow: 'seta de baixo (folículo)', answer: 'Foliculo Tiroidiano', accepted: ['Foliculo Tiroidiano', 'Foliculo Tiroideo'] },
+            // lamina (21) - Paratireoide
+            { src: 'seta2/lamina (21).jpg', arrow: 'seta de cima (massa celular)', answer: 'Paratireoide', accepted: ['Paratireoide', 'Paratiroides'] },
+            { src: 'seta2/lamina (21).jpg', arrow: 'seta de baixo (folículo)', answer: 'Foliculo Tiroidiano', accepted: ['Foliculo Tiroidiano', 'Foliculo Tiroideo'] },
 
-            // Pág 23 (lamina 23) - Suprarrenal visão geral
-            { src: 'seta2/lamina (23).jpg', arrow: 'seta de cima (periferia)', answer: 'Corteza', accepted: ['Corteza', 'Cortex'] },
-            { src: 'seta2/lamina (23).jpg', arrow: 'seta de baixo (centro)', answer: 'Medula' },
+            // lamina (22) - Suprarrenal visão geral
+            { src: 'seta2/lamina (22).jpg', arrow: 'seta de cima (periferia)', answer: 'Corteza', accepted: ['Corteza', 'Cortex'] },
+            { src: 'seta2/lamina (22).jpg', arrow: 'seta de baixo (centro)', answer: 'Medula' },
 
-            // Pág 24 (lamina 24) - Córtex Suprarrenal
-            { src: 'seta2/lamina (24).jpg', arrow: 'seta preta de cima (seta azul)', answer: 'Zona Glomerulosa', accepted: ['Zona Glomerulosa', 'Glomerulosa'] },
-            { src: 'seta2/lamina (24).jpg', arrow: 'seta preta de baixo (seta amarela)', answer: 'Zona Reticulada', accepted: ['Zona Reticulada', 'Reticulada'] },
+            // lamina (23) - Córtex Suprarrenal
+            { src: 'seta2/lamina (23).jpg', arrow: 'seta preta de cima (seta azul)', answer: 'Zona Glomerulosa', accepted: ['Zona Glomerulosa', 'Glomerulosa'] },
+            { src: 'seta2/lamina (23).jpg', arrow: 'seta preta de baixo (seta amarela)', answer: 'Zona Reticulada', accepted: ['Zona Reticulada', 'Reticulada'] },
 
-            // Pág 25 (lamina 25) - Língua
-            { src: 'seta2/lamina (25).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Lingua / Sistema Digestivo', accepted: ['Lingua / Sistema Digestivo', 'Lingua', 'Lengua'] },
+            // lamina (24) - Língua
+            { src: 'seta2/lamina (24).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Lingua / Sistema Digestivo', accepted: ['Lingua / Sistema Digestivo', 'Lingua', 'Lengua'] },
 
-            // Pág 26 (lamina 26) - Papila Filiforme
-            { src: 'seta2/lamina (26).jpg', arrow: 'seta única', answer: 'Papila Filiforme' },
+            // lamina (25) - Papila Filiforme
+            { src: 'seta2/lamina (25).jpg', arrow: 'seta única', answer: 'Papila Filiforme' },
 
-            // Pág 27 (lamina 27) - Papila Fungiforme
-            { src: 'seta2/lamina (27).jpg', arrow: 'seta no topo (epitélio)', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
-            { src: 'seta2/lamina (27).jpg', arrow: 'seta na lâmina (direita)', answer: 'Papila Fungiforme' },
+            // lamina (26) - Papila Fungiforme
+            { src: 'seta2/lamina (26).jpg', arrow: 'seta no topo (epitélio)', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
+            { src: 'seta2/lamina (26).jpg', arrow: 'seta na lâmina (direita)', answer: 'Papila Fungiforme' },
 
-            // Pág 28 (lamina 28) - Papila Caliciforme
-            { src: 'seta2/lamina (28).jpg', arrow: 'seta superior esquerda', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
-            { src: 'seta2/lamina (28).jpg', arrow: 'seta da direita', answer: 'Papila Caliciforme' },
-            { src: 'seta2/lamina (28).jpg', arrow: 'seta inferior esquerda (glândulas)', answer: 'Glandula Serosa de Von Ebner', accepted: ['Glandula Serosa de Von Ebner', 'Glandulas de Von Ebner'] },
+            // lamina (27) - Papila Caliciforme
+            { src: 'seta2/lamina (27).jpg', arrow: 'seta superior esquerda', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
+            { src: 'seta2/lamina (27).jpg', arrow: 'seta da direita', answer: 'Papila Caliciforme' },
+            { src: 'seta2/lamina (27).jpg', arrow: 'seta inferior esquerda (glândulas)', answer: 'Glandula Serosa de Von Ebner', accepted: ['Glandula Serosa de Von Ebner', 'Glandulas de Von Ebner'] },
 
-            // Pág 29 (lamina 29) - Papila Foliácea
-            { src: 'seta2/lamina (29).jpg', arrow: 'seta de cima (superfície)', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
-            { src: 'seta2/lamina (29).jpg', arrow: 'seta de baixo (lateral)', answer: 'Papila Foliacea', accepted: ['Papila Foliacea', 'Papilas Foliaceas'] },
+            // lamina (28) - Papila Foliácea
+            { src: 'seta2/lamina (28).jpg', arrow: 'seta de cima (superfície)', answer: 'Epitelio Plano Estratificado', accepted: ['Epitelio Plano Estratificado', 'E.P.E'] },
+            { src: 'seta2/lamina (28).jpg', arrow: 'seta de baixo (lateral)', answer: 'Papila Foliacea', accepted: ['Papila Foliacea', 'Papilas Foliaceas'] },
 
-            // Pág 30 (lamina 30) - Corpúsculo Gustativo
-            { src: 'seta2/lamina (30).jpg', arrow: 'seta de cima', answer: 'Corpusculo Gustativo' },
-            { src: 'seta2/lamina (30).jpg', arrow: 'seta do meio (direita)', answer: 'Fibras Nervosas', accepted: ['Fibras Nervosas', 'Fibra Nervosa'] },
-            { src: 'seta2/lamina (30).jpg', arrow: 'seta inferior (abertura)', answer: 'Poro Gustativo' },
+            // lamina (29) - Corpúsculo Gustativo
+            { src: 'seta2/lamina (29).jpg', arrow: 'seta de cima', answer: 'Corpusculo Gustativo' },
+            { src: 'seta2/lamina (29).jpg', arrow: 'seta do meio (direita)', answer: 'Fibras Nervosas', accepted: ['Fibras Nervosas', 'Fibra Nervosa'] },
+            { src: 'seta2/lamina (29).jpg', arrow: 'seta inferior (abertura)', answer: 'Poro Gustativo' },
 
-            // Pág 31 (lamina 31) - Esôfago
-            { src: 'seta2/lamina (31).jpg', arrow: 'seta no topo (estrutura)', answer: 'Esofago' },
-            { src: 'seta2/lamina (31).jpg', arrow: 'seta da direita (glândula)', answer: 'Glandulas Esofagicas' },
-            { src: 'seta2/lamina (31).jpg', arrow: 'seta da esquerda', answer: 'Tunica Mucosa' },
-            { src: 'seta2/lamina (31).jpg', arrow: 'seta inferior', answer: 'Tunica Submucosa' },
+            // lamina (30) - Esôfago
+            { src: 'seta2/lamina (30).jpg', arrow: 'seta no topo (estrutura)', answer: 'Esofago' },
+            { src: 'seta2/lamina (30).jpg', arrow: 'seta da direita (glândula)', answer: 'Glandulas Esofagicas' },
+            { src: 'seta2/lamina (30).jpg', arrow: 'seta da esquerda', answer: 'Tunica Mucosa' },
+            { src: 'seta2/lamina (30).jpg', arrow: 'seta inferior', answer: 'Tunica Submucosa' },
 
-            // Pág 32 (lamina 32) - Estômago
-            { src: 'seta2/lamina (32).jpg', arrow: 'identificação geral (estrutura / sistema)', answer: 'Estomago / Sistema Digestivo', accepted: ['Estomago / Sistema Digestivo', 'Estomago'] },
+            // lamina (31) - Estômago
+            { src: 'seta2/lamina (31).jpg', arrow: 'identificação geral (estrutura / sistema)', answer: 'Estomago / Sistema Digestivo', accepted: ['Estomago / Sistema Digestivo', 'Estomago'] },
 
-            // Pág 33 (lamina 33) - Duodeno
-            { src: 'seta2/lamina (33).jpg', arrow: 'identificação geral', answer: 'Duodeno' },
+            // lamina (32) - Duodeno
+            { src: 'seta2/lamina (32).jpg', arrow: 'identificação geral', answer: 'Duodeno' },
 
-            // Pág 34 (lamina 34) - Jejuno
-            { src: 'seta2/lamina (34).jpg', arrow: 'identificação geral', answer: 'Yeyuno', accepted: ['Yeyuno', 'Jejuno'] },
+            // lamina (33) - Jejuno
+            { src: 'seta2/lamina (33).jpg', arrow: 'identificação geral', answer: 'Yeyuno', accepted: ['Yeyuno', 'Jejuno'] },
 
-            // Pág 35 (lamina 35) - Íleo
-            { src: 'seta2/lamina (35).jpg', arrow: 'identificação geral', answer: 'Ileo', accepted: ['Ileo', 'Ilio'] },
+            // lamina (34) - Íleo
+            { src: 'seta2/lamina (34).jpg', arrow: 'identificação geral', answer: 'Ileo', accepted: ['Ileo', 'Ilio'] },
 
-            // Pág 36 (lamina 36) - Pregas Circulares
-            { src: 'seta2/lamina (36).jpg', arrow: 'seta única (círculo verde)', answer: 'Pliegues Circulares', accepted: ['Pliegues Circulares', 'Pregas Circulares', 'Valvulas Coniventes'] },
+            // lamina (35) - Pregas Circulares
+            { src: 'seta2/lamina (35).jpg', arrow: 'seta única (círculo verde)', answer: 'Pliegues Circulares', accepted: ['Pliegues Circulares', 'Pregas Circulares', 'Valvulas Coniventes'] },
 
-            // Pág 37 (lamina 37) - Túnicas Intestinais
-            { src: 'seta2/lamina (37).jpg', arrow: 'seta de cima (esquerda)', answer: 'Tunica Muscular' },
-            { src: 'seta2/lamina (37).jpg', arrow: 'seta do meio', answer: 'Tunica Submucosa' },
-            { src: 'seta2/lamina (37).jpg', arrow: 'seta inferior (direita)', answer: 'Tunica Mucosa' },
+            // lamina (36) - Túnicas Intestinais
+            { src: 'seta2/lamina (36).jpg', arrow: 'seta de cima (esquerda)', answer: 'Tunica Muscular' },
+            { src: 'seta2/lamina (36).jpg', arrow: 'seta do meio', answer: 'Tunica Submucosa' },
+            { src: 'seta2/lamina (36).jpg', arrow: 'seta inferior (direita)', answer: 'Tunica Mucosa' },
 
-            // Pág 38 (lamina 38) - Apêndice
-            { src: 'seta2/lamina (38).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Apendice / Sistema Digestivo', accepted: ['Apendice / Sistema Digestivo', 'Apendice'] },
-            { src: 'seta2/lamina (38).jpg', arrow: 'seta na lâmina (folículo)', answer: 'Nodulo Linfatico do Apendice', accepted: ['Nodulo Linfatico do Apendice', 'Foliculo Linfatico Apendice', 'Nodulo Linfatico'] },
+            // lamina (37) - Apêndice
+            { src: 'seta2/lamina (37).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Apendice / Sistema Digestivo', accepted: ['Apendice / Sistema Digestivo', 'Apendice'] },
+            { src: 'seta2/lamina (37).jpg', arrow: 'seta na lâmina (folículo)', answer: 'Nodulo Linfatico do Apendice', accepted: ['Nodulo Linfatico do Apendice', 'Foliculo Linfatico Apendice', 'Nodulo Linfatico'] },
 
-            // Pág 39 (lamina 39) - Lóbulo Hepático
-            { src: 'seta2/lamina (39).jpg', arrow: 'seta única', answer: 'Lobulillo Hepatico', accepted: ['Lobulillo Hepatico', 'Lobulo Hepatico'] },
+            // lamina (38) - Lóbulo Hepático
+            { src: 'seta2/lamina (38).jpg', arrow: 'seta única', answer: 'Lobulillo Hepatico', accepted: ['Lobulillo Hepatico', 'Lobulo Hepatico'] },
 
-            // Pág 40 (lamina 40) - Tríade Portal
-            { src: 'seta2/lamina (40).jpg', arrow: 'identificação geral (estrutura)', answer: 'Triada Portal' },
+            // lamina (39) - Tríade Portal
+            { src: 'seta2/lamina (39).jpg', arrow: 'identificação geral (estrutura)', answer: 'Triada Portal' },
 
-            // Pág 41 (lamina 41) - Seios de Rokitansky-Aschoff
-            { src: 'seta2/lamina (41).jpg', arrow: 'seta única', answer: 'Senos de Rokitansky Aschoff', accepted: ['Senos de Rokitansky Aschoff', 'Seios de Rokitansky Aschoff', 'Seios de Rokitansky'] },
+            // lamina (40) - Seios de Rokitansky-Aschoff
+            { src: 'seta2/lamina (40).jpg', arrow: 'seta única', answer: 'Senos de Rokitansky Aschoff', accepted: ['Senos de Rokitansky Aschoff', 'Seios de Rokitansky Aschoff', 'Seios de Rokitansky'] },
 
-            // Pág 42 (lamina 42) - Pâncreas visão panorâmica
-            { src: 'seta2/lamina (42).jpg', arrow: 'seta de cima', answer: 'Acinos Serosos', accepted: ['Acinos Serosos', 'Acino Seroso'] },
-            { src: 'seta2/lamina (42).jpg', arrow: 'seta de baixo', answer: 'Islotes de Langerhans', accepted: ['Islotes de Langerhans', 'Islote de Langerhans', 'Ilhotas de Langerhans'] },
+            // lamina (41) - Pâncreas visão panorâmica
+            { src: 'seta2/lamina (41).jpg', arrow: 'seta de cima', answer: 'Acinos Serosos', accepted: ['Acinos Serosos', 'Acino Seroso'] },
+            { src: 'seta2/lamina (41).jpg', arrow: 'seta de baixo', answer: 'Islotes de Langerhans', accepted: ['Islotes de Langerhans', 'Islote de Langerhans', 'Ilhotas de Langerhans'] },
 
-            // Pág 43 (lamina 43) - Pâncreas maior aumento
-            { src: 'seta2/lamina (43).jpg', arrow: 'seta de cima (esquerda)', answer: 'Acino Seroso' },
-            { src: 'seta2/lamina (43).jpg', arrow: 'seta de baixo (direita)', answer: 'Islotes de Langerhans', accepted: ['Islotes de Langerhans', 'Islote de Langerhans', 'Ilhotas de Langerhans'] },
+            // lamina (42) - Pâncreas maior aumento
+            { src: 'seta2/lamina (42).jpg', arrow: 'seta de cima (esquerda)', answer: 'Acino Seroso' },
+            { src: 'seta2/lamina (42).jpg', arrow: 'seta de baixo (direita)', answer: 'Islotes de Langerhans', accepted: ['Islotes de Langerhans', 'Islote de Langerhans', 'Ilhotas de Langerhans'] },
 
-            // Pág 44 (lamina 44) - Rim visão geral
-            { src: 'seta2/lamina (44).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Rinon / Sistema Urinario', accepted: ['Rinon / Sistema Urinario', 'Rim / Sistema Urinario', 'Rinon', 'Rim'] },
-            { src: 'seta2/lamina (44).jpg', arrow: 'seta de cima (chaves esquerda)', answer: 'Corteza', accepted: ['Corteza', 'Cortex'] },
-            { src: 'seta2/lamina (44).jpg', arrow: 'seta do meio (chaves centro)', answer: 'Medula' },
-            { src: 'seta2/lamina (44).jpg', arrow: 'seta inferior (ápice)', answer: 'Papila Renal' },
+            // lamina (43) - Rim visão geral
+            { src: 'seta2/lamina (43).jpg', arrow: 'seta no topo (estrutura / sistema)', answer: 'Rinon / Sistema Urinario', accepted: ['Rinon / Sistema Urinario', 'Rim / Sistema Urinario', 'Rinon', 'Rim'] },
+            { src: 'seta2/lamina (43).jpg', arrow: 'seta de cima (chaves esquerda)', answer: 'Corteza', accepted: ['Corteza', 'Cortex'] },
+            { src: 'seta2/lamina (43).jpg', arrow: 'seta do meio (chaves centro)', answer: 'Medula' },
+            { src: 'seta2/lamina (43).jpg', arrow: 'seta inferior (ápice)', answer: 'Papila Renal' },
 
-            // Pág 45 (lamina 45) - Corpúsculo Renal
-            { src: 'seta2/lamina (45).jpg', arrow: 'seta de cima (espaço)', answer: 'Capsula de Bowman' },
-            { src: 'seta2/lamina (45).jpg', arrow: 'seta de baixo (capilares)', answer: 'Glomerulo Renal', accepted: ['Glomerulo Renal', 'Glomerulo'] },
+            // lamina (44) - Corpúsculo Renal
+            { src: 'seta2/lamina (44).jpg', arrow: 'seta de cima (espaço)', answer: 'Capsula de Bowman' },
+            { src: 'seta2/lamina (44).jpg', arrow: 'seta de baixo (capilares)', answer: 'Glomerulo Renal', accepted: ['Glomerulo Renal', 'Glomerulo'] },
 
-            // Pág 46 (lamina 46) - Bexiga
-            { src: 'seta2/lamina (46).jpg', arrow: 'seta no topo (estrutura)', answer: 'Vejiga', accepted: ['Vejiga', 'Bexiga'] },
-            { src: 'seta2/lamina (46).jpg', arrow: 'seta na lâmina (epitélio)', answer: 'Urotelio', accepted: ['Urotelio', 'Epitelio de Transicion'] },
+            // lamina (45) - Bexiga
+            { src: 'seta2/lamina (45).jpg', arrow: 'seta no topo (estrutura)', answer: 'Vejiga', accepted: ['Vejiga', 'Bexiga'] },
+            { src: 'seta2/lamina (45).jpg', arrow: 'seta na lâmina (epitélio)', answer: 'Urotelio', accepted: ['Urotelio', 'Epitelio de Transicion'] },
 
-            // Pág 47 (lamina 47) - Testículo / Túbulos Seminíferos
-            { src: 'seta2/lamina (47).jpg', arrow: 'seta de cima (túbulo)', answer: 'Tubulos Seminiferos', accepted: ['Tubulos Seminiferos', 'Tubulo Seminifero'] },
-            { src: 'seta2/lamina (47).jpg', arrow: 'seta do meio (interstício direita)', answer: 'Celula de Leydig', accepted: ['Celula de Leydig', 'Celulas de Leydig'] },
-            { src: 'seta2/lamina (47).jpg', arrow: 'seta inferior (parede do túbulo)', answer: 'Celula de Sertoli', accepted: ['Celula de Sertoli', 'Celulas de Sertoli'] }
+            // lamina (48) - Testículo / Túbulos Seminíferos
+            { src: 'seta2/lamina (48).jpg', arrow: 'seta de cima (túbulo)', answer: 'Tubulos Seminiferos', accepted: ['Tubulos Seminiferos', 'Tubulo Seminifero'] },
+            { src: 'seta2/lamina (48).jpg', arrow: 'seta do meio (interstício direita)', answer: 'Celula de Leydig', accepted: ['Celula de Leydig', 'Celulas de Leydig'] },
+            { src: 'seta2/lamina (48).jpg', arrow: 'seta inferior (parede do túbulo)', answer: 'Celula de Sertoli', accepted: ['Celula de Sertoli', 'Celulas de Sertoli'] }
         ];
 
         let questoes = [];
@@ -575,82 +575,4 @@
                 input.autocomplete = 'off';
                 
                 input.addEventListener('keypress', function (e) {
-                    if (e.key === 'Enter') verificarEscrito();
-                });
-                
-                area.appendChild(input);
-                setTimeout(() => input.focus(), 100);
-            }
-        }
-
-        function verificarMultipla(botaoSelecionado, escolhida, correta) {
-            clearInterval(timerQuestao);
-            const botoes = document.querySelectorAll('.option-btn');
-            
-            if (escolhida === correta) {
-                acertos++;
-                botaoSelecionado.classList.add('correct-opt');
-            } else {
-                botaoSelecionado.classList.add('incorrect-opt');
-                botoes.forEach(btn => {
-                    if (btn.textContent === correta) {
-                        btn.classList.add('correct-opt');
-                    }
-                });
-            }
-
-            botoes.forEach(btn => btn.disabled = true);
-            finalizarTurno();
-        }
-
-        function verificarEscrito() {
-            clearInterval(timerQuestao);
-            const input = document.getElementById('input-escrito');
-            if(!input || input.disabled) return;
-
-            const questaoAtual = questoes[currentIndex];
-            const digitado = normalizarString(input.value);
-            
-            let opcoesCorretas = [normalizarString(questaoAtual.answer)];
-            if(questaoAtual.accepted) {
-                opcoesCorretas = opcoesCorretas.concat(questaoAtual.accepted.map(normalizarString));
-            }
-
-            const label = document.getElementById('correct-label');
-            input.disabled = true;
-
-            if (opcoesCorretas.includes(digitado)) {
-                acertos++;
-                input.classList.add('input-correct');
-                label.textContent = "✓ Correto!";
-                label.style.color = '#03dac6';
-                label.style.display = 'block';
-            } else {
-                input.classList.add('input-incorrect');
-                label.textContent = `Resposta Correta: ${questaoAtual.answer}`;
-                label.style.color = '#cf6679';
-                label.style.display = 'block';
-            }
-            finalizarTurno();
-        }
-
-        function finalizarTurno() {
-            atualizarPlacar();
-            document.getElementById('btn-verify').style.display = 'none';
-            document.getElementById('btn-next').style.display = 'inline-block';
-            document.getElementById('btn-next').focus();
-        }
-
-        function proximaQuestao() {
-            if (currentIndex < questoes.length - 1) {
-                currentIndex++;
-                carregarQuestao();
-            } else {
-                clearInterval(timerGeral);
-                alert(`Simulador concluído!\nAcertos: ${acertos} de ${questoes.length} (${Math.round((acertos / questoes.length) * 100)}%).\nTempo Total: ${document.getElementById('total-time').textContent}\nO teste será encerrado e voltarás ao menu.`);
-                voltarMenu();
-            }
-        }
-    </script>
-</body>
-</html>
+                    if (e.key === 'Enter')
