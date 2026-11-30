@@ -575,4 +575,82 @@
                 input.autocomplete = 'off';
                 
                 input.addEventListener('keypress', function (e) {
-                    if (e.key === 'Enter')
+                    if (e.key === 'Enter') verificarEscrito();
+                });
+                
+                area.appendChild(input);
+                setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        function verificarMultipla(botaoSelecionado, escolhida, correta) {
+            clearInterval(timerQuestao);
+            const botoes = document.querySelectorAll('.option-btn');
+            
+            if (escolhida === correta) {
+                acertos++;
+                botaoSelecionado.classList.add('correct-opt');
+            } else {
+                botaoSelecionado.classList.add('incorrect-opt');
+                botoes.forEach(btn => {
+                    if (btn.textContent === correta) {
+                        btn.classList.add('correct-opt');
+                    }
+                });
+            }
+
+            botoes.forEach(btn => btn.disabled = true);
+            finalizarTurno();
+        }
+
+        function verificarEscrito() {
+            clearInterval(timerQuestao);
+            const input = document.getElementById('input-escrito');
+            if(!input || input.disabled) return;
+
+            const questaoAtual = questoes[currentIndex];
+            const digitado = normalizarString(input.value);
+            
+            let opcoesCorretas = [normalizarString(questaoAtual.answer)];
+            if(questaoAtual.accepted) {
+                opcoesCorretas = opcoesCorretas.concat(questaoAtual.accepted.map(normalizarString));
+            }
+
+            const label = document.getElementById('correct-label');
+            input.disabled = true;
+
+            if (opcoesCorretas.includes(digitado)) {
+                acertos++;
+                input.classList.add('input-correct');
+                label.textContent = "✓ Correto!";
+                label.style.color = '#03dac6';
+                label.style.display = 'block';
+            } else {
+                input.classList.add('input-incorrect');
+                label.textContent = `Resposta Correta: ${questaoAtual.answer}`;
+                label.style.color = '#cf6679';
+                label.style.display = 'block';
+            }
+            finalizarTurno();
+        }
+
+        function finalizarTurno() {
+            atualizarPlacar();
+            document.getElementById('btn-verify').style.display = 'none';
+            document.getElementById('btn-next').style.display = 'inline-block';
+            document.getElementById('btn-next').focus();
+        }
+
+        function proximaQuestao() {
+            if (currentIndex < questoes.length - 1) {
+                currentIndex++;
+                carregarQuestao();
+            } else {
+                clearInterval(timerGeral);
+                alert(`Simulador concluído!\nAcertos: ${acertos} de ${questoes.length} (${Math.round((acertos / questoes.length) * 100)}%).\nTempo Total: ${document.getElementById('total-time').textContent}\nO teste será encerrado e voltarás ao menu.`);
+                voltarMenu();
+            }
+        }
+    </script>
+</body>
+</html>
